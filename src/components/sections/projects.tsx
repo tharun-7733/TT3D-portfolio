@@ -110,9 +110,11 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="mx-auto max-w-7xl px-4 py-24">
-      <h2 className="mb-10 text-center text-4xl font-bold md:text-7xl">Projects</h2>
-      <ProjectGallery compact />
+    <section id="projects" className="relative z-10 pointer-events-auto bg-slate-100 dark:bg-background">
+      <div className="mx-auto max-w-7xl px-4 py-24">
+        <h2 className="mb-10 text-center text-4xl font-bold md:text-7xl">Projects</h2>
+        <ProjectGallery compact />
+      </div>
     </section>
   );
 }
