@@ -18,6 +18,7 @@ const ContactForm = () => {
   const [loading, setLoading] = React.useState(false);
 
   const { toast } = useToast();
+  const [useDraft, setUseDraft] = React.useState(draftOnly);
   const [error, setError] = React.useState("");
   const draftUrl = `mailto:${config.email}?subject=${encodeURIComponent(
     `Portfolio contact from ${fullName}`
@@ -30,13 +31,13 @@ const ContactForm = () => {
       setError("Enter at least 2 characters for your name and 10 for your message.");
       return;
     }
-    if (draftOnly) {
+    if (useDraft) {
       window.location.href = draftUrl;
       return;
     }
     setLoading(true);
     try {
-      const res = await fetch("/api/send", {
+      const res = await fetch("/api/send/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -50,6 +51,11 @@ const ContactForm = () => {
       const data = await res.json();
       if (res.status === 400 && typeof data?.error === "string") {
         setError(data.error);
+        return;
+      }
+      if (res.status === 502 || res.status === 503) {
+        setUseDraft(true);
+        setError("Your message wasn’t sent. Open the draft below to send it from your email app.");
         return;
       }
       if (!res.ok || !data?.id) throw new Error("Delivery failed");
@@ -106,7 +112,7 @@ const ContactForm = () => {
           onChange={(e) => setMessage(e.target.value)}
         />
         <p className="text-sm text-muted-foreground">
-          {draftOnly
+          {useDraft
             ? "Your email app will open with a draft. Press Send there to finish."
             : "I’ll never share your data with anyone else. Pinky promise!"}
         </p>
@@ -124,7 +130,7 @@ const ContactForm = () => {
           </div>
         ) : (
           <div className="flex items-center justify-center">
-            {draftOnly ? "Open Email Draft" : "Send Message"} <ChevronRight className="w-4 h-4 ml-4" />
+            {useDraft ? "Open Email Draft" : "Send Message"} <ChevronRight className="w-4 h-4 ml-4" />
           </div>
         )}
         <BottomGradient />
