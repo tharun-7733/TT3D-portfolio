@@ -1,233 +1,183 @@
 import SlideShow from "@/components/slide-show";
-import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import { ReactNode } from "react";
-
-// Icons 
 import {
-  SiPython,
-  SiScikitlearn,
-  SiFlask,
-  SiReact,
-  SiNextdotjs,
-  SiJupyter,
-  SiAnaconda,
-  SiTailwindcss,
-  SiFastapi,
-  SiNodedotjs,
-  SiExpress,
-  SiFirebase,
-  SiMongodb,
-  SiSocketdotio,
-  SiJsonwebtokens,
-  SiTypescript,
-  SiHtml5,
-  SiCss3,
-} from "react-icons/si";
-
-const BASE_PATH = "/assets/projects-screenshots";
-
-const ProjectsLinks = ({ live, repo }: { live?: string; repo?: string }) => {
-  return (
-    <div className="flex flex-col md:flex-row items-center justify-start gap-3 my-3 mb-8">
-      {live && (
-        <Link
-          className="font-mono underline flex gap-2"
-          rel="noopener"
-          target="_new"
-          href={live}
-        >
-          <Button variant={"default"} size={"sm"}>
-            Visit Website
-            <ArrowUpRight className="ml-3 w-5 h-5" />
-          </Button>
-        </Link>
-      )}
-      {repo && (
-        <Link
-          className="font-mono underline flex gap-2"
-          rel="noopener"
-          target="_new"
-          href={repo}
-        >
-          <Button variant={"default"} size={"sm"}>
-            Github
-            <ArrowUpRight className="ml-3 w-5 h-5" />
-          </Button>
-        </Link>
-      )}
-    </div>
-  );
-};
-
-export type Skill = {
-  title: string;
-  bg: string;
-  fg: string;
-  icon: ReactNode;
-};
-
-const PROJECT_SKILLS = {
-  python: {
-    title: "Python",
-    bg: "black",
-    fg: "white",
-    icon: <SiPython />,
-  },
-  scikit: {
-    title: "Scikit-Learn",
-    bg: "black",
-    fg: "white",
-    icon: <SiScikitlearn />,
-  },
-  flask: {
-    title: "Flask",
-    bg: "black",
-    fg: "white",
-    icon: <SiFlask />,
-  },
-  gradio: {
-    title: "Gradio",
-    bg: "black",
-    fg: "white",
-    icon: <SiPython />, // generic python for gradio/streamlit
-  },
-  streamlit: {
-    title: "Streamlit",
-    bg: "black",
-    fg: "white",
-    icon: <SiPython />,
-  },
-  jupyter: {
-    title: "Jupyter",
-    bg: "black",
-    fg: "white",
-    icon: <SiJupyter />,
-  },
-  nltk: {
-    title: "NLTK",
-    bg: "black",
-    fg: "white",
-    icon: <SiAnaconda />, // placeholder
-  },
-  huggingface: {
-    title: "Hugging Face",
-    bg: "black",
-    fg: "white",
-    icon: <SiPython />,
-  },
-  react: {
-    title: "React",
-    bg: "black",
-    fg: "white",
-    icon: <SiReact />,
-  },
-  tailwind: {
-    title: "Tailwind CSS",
-    bg: "black",
-    fg: "white",
-    icon: <SiTailwindcss />,
-  },
-  fastapi: {
-    title: "FastAPI",
-    bg: "black",
-    fg: "white",
-    icon: <SiFastapi />,
-  },
-  nodejs: {
-    title: "Node.js",
-    bg: "black",
-    fg: "white",
-    icon: <SiNodedotjs />,
-  },
-  express: {
-    title: "Express.js",
-    bg: "black",
-    fg: "white",
-    icon: <SiExpress />,
-  },
-  firebase: {
-    title: "Firebase",
-    bg: "black",
-    fg: "white",
-    icon: <SiFirebase />,
-  },
-  mongodb: {
-    title: "MongoDB",
-    bg: "black",
-    fg: "white",
-    icon: <SiMongodb />,
-  },
-  socketio: {
-    title: "Socket.io",
-    bg: "black",
-    fg: "white",
-    icon: <SiSocketdotio />,
-  },
-  jwt: {
-    title: "JWT",
-    bg: "black",
-    fg: "white",
-    icon: <SiJsonwebtokens />,
-  },
-  nextjs: {
-    title: "Next.js",
-    bg: "black",
-    fg: "white",
-    icon: <SiNextdotjs />,
-  },
-  typescript: {
-    title: "TypeScript",
-    bg: "black",
-    fg: "white",
-    icon: <SiTypescript />,
-  },
-  html: {
-    title: "HTML5",
-    bg: "black",
-    fg: "white",
-    icon: <SiHtml5 />,
-  },
-  css: {
-    title: "CSS3",
-    bg: "black",
-    fg: "white",
-    icon: <SiCss3 />,
-  },
-};
+  Activity, BookOpen, Boxes, ChartNoAxesCombined, Clapperboard, Landmark,
+  LifeBuoy, Map, MessagesSquare, Package, Receipt, Sprout,
+  Workflow, type LucideIcon,
+} from "lucide-react";
 
 export type Project = {
   id: string;
-  category: string;
+  category: "AI & NLP" | "ML & Data" | "Full Stack" | "Backend" | "Mobile";
   title: string;
-  src: string;
-  screenshots: string[];
-  skills: { frontend: Skill[]; backend: Skill[] };
-  content: React.ReactNode | any;
-  github?: string;
-  live: string;
-};
+  summary: string;
+  skills: string[];
+  github: string;
+  live?: string;
+  content: React.ReactNode;
+} & ({ src: string; icon?: never } | { icon: LucideIcon; src?: never });
 
 const projects: Project[] = [
   {
+    id: "meridian",
+    title: "Meridian",
+    category: "AI & NLP",
+    icon: Landmark,
+    summary: "Seven AI agents research a company and explain their initial assessment.",
+    skills: ["Next.js", "TypeScript", "LangGraph", "Groq", "Supabase"],
+    github: "https://github.com/tharun-7733/AI-Investment-Research-Agent",
+    content: "Enter a company name to start a research run. LangGraph coordinates the agents and combines their findings into a report that explains an invest, watch or pass rating. The report gives readers questions to investigate in the company’s filings.",
+  },
+  {
+    id: "cortex",
+    title: "CortexCRM",
+    category: "Full Stack",
+    src: "/assets/projects-screenshots/cortex.png",
+    summary: "Sales teams can ask questions about contacts, deals and activity in plain English.",
+    skills: ["React", "TypeScript", "Spring Boot", "PostgreSQL", "Redis"],
+    github: "https://github.com/tharun-7733/CRM",
+    content: "The assistant sits alongside the deal pipeline so users can look up customer activity without leaving their workflow. Spring Security controls access by role, and server-sent events deliver notifications as records change.",
+  },
+  {
+    id: "depth",
+    title: "Monocular Depth Estimation",
+    category: "ML & Data",
+    icon: Boxes,
+    summary: "Turn a single photograph into a depth map and an interactive 3D mesh.",
+    skills: ["PyTorch", "FastAPI", "Depth Anything", "DINOv2"],
+    github: "https://github.com/tharun-7733/Monocular_Depth_Estimation",
+    content: "A local vision transformer estimates relative depth for each pixel. The browser renders those estimates as a mesh so viewers can rotate the scene and inspect how the model separates foreground objects from the background.",
+  },
+  {
+    id: "rescue",
+    title: "RescueLink",
+    category: "Mobile",
+    icon: LifeBuoy,
+    summary: "An Android app for roadside assistance and location sharing with trusted contacts.",
+    skills: ["Kotlin", "Jetpack Compose", "Firebase", "Gemini"],
+    github: "https://github.com/tharun-7733/RescueLink",
+    content: "The emergency dashboard brings SOS messaging and roadside help into one place. Users can sign in through Firebase, set up their profile and share their location with contacts during a breakdown.",
+  },
+  {
+    id: "campusdesk",
+    title: "CampusDesk",
+    category: "AI & NLP",
+    icon: BookOpen,
+    summary: "Ask about India’s National Education Policy 2020 and check the cited PDF page.",
+    skills: ["Python", "Ollama", "Qwen"],
+    github: "https://github.com/tharun-7733/CampusDesk-NEP",
+    content: "CampusDesk runs locally and pairs each answer with a source passage. Staff can open the policy at the cited page to verify the wording. A reproducible benchmark covers 25 questions.",
+  },
+  {
+    id: "vendor",
+    title: "Vendor Orchestration",
+    category: "Backend",
+    icon: Workflow,
+    summary: "One dashboard tracks identity and sanctions checks across simulated vendors.",
+    skills: ["Python", "FastAPI", "PostgreSQL", "Docker"],
+    github: "https://github.com/tharun-7733/vendor-orchestration",
+    content: "Each case triggers asynchronous checks with mock providers. The service converts different response formats into a common decision and stores the underlying evidence so reviewers can trace each result.",
+  },
+  {
+    id: "voyaura",
+    title: "Voyaura",
+    category: "AI & NLP",
+    icon: Map,
+    summary: "A trip planner builds daily itineraries using weather, exchange rates and geography.",
+    skills: ["React", "FastAPI", "LangGraph", "Server-sent events"],
+    github: "https://github.com/tharun-7733/TravelAdvisor",
+    content: "Agents work in parallel using shared route and currency data. The interface streams results as they arrive, and a ten-minute cache lets the agents reuse recent responses from travel tools.",
+  },
+  {
+    id: "inventory",
+    title: "Retail Demand Forecasting",
+    category: "ML & Data",
+    icon: Package,
+    summary: "Daily sales forecasts inform how much stock to reorder across ten stores.",
+    skills: ["Python", "LightGBM", "MLflow", "PuLP"],
+    github: "https://github.com/tharun-7733/Demand_forecasting",
+    content: "LightGBM predicts sales for each store and product. MLflow tracks experiments, and a linear program uses the forecasts to calculate reorder quantities.",
+  },
+  {
+    id: "forma",
+    title: "Forma",
+    category: "Full Stack",
+    src: "/assets/projects-screenshots/forma.png",
+    summary: "Developers publish software projects, find examples by technology and collect feedback.",
+    skills: ["MongoDB", "Express", "React", "Node.js"],
+    github: "https://github.com/tharun-7733/Forma",
+    live: "https://formaelite.vercel.app",
+    content: "Authors choose a cover, tag their stack and attach source or demo links. Visitors can browse a creator’s work and ask questions in a discussion attached to each project.",
+  },
+  {
+    id: "netguard",
+    title: "NetGuard AI",
+    category: "ML & Data",
+    icon: Activity,
+    summary: "A live network dashboard highlights traffic that departs from typical patterns.",
+    skills: ["React", "FastAPI", "Scapy", "Isolation Forest"],
+    github: "https://github.com/tharun-7733/Anomaly_detection",
+    content: "Scapy captures packets and the backend extracts traffic features for an Isolation Forest model. The dashboard shows flagged activity alongside traffic statistics so an operator can investigate unusual events.",
+  },
+  {
+    id: "gramik",
+    title: "Gramik",
+    category: "Backend",
+    icon: MessagesSquare,
+    summary: "Agricultural retailers get local price alerts and can request help through a WhatsApp bot.",
+    skills: ["Python", "FastAPI", "SQLite", "WebSockets"],
+    github: "https://github.com/tharun-7733/Gramik",
+    content: "The service recalculates price bands as new rates arrive and targets alerts to the relevant groups. A chat simulator demonstrates order queries in English and Hinglish, including handoff to a human agent.",
+  },
+  {
+    id: "spreetail",
+    title: "Spreetail",
+    category: "Full Stack",
+    icon: Receipt,
+    summary: "Flatmates can trace shared balances back to individual expenses.",
+    skills: ["Next.js", "Prisma", "Neon PostgreSQL"],
+    github: "https://github.com/tharun-7733/SpreeTrail",
+    live: "https://spreetail-ten.vercel.app",
+    content: "The CSV importer flags questionable entries for review. When someone joins or leaves the flat, the calculation uses membership dates to split each expense among the people who lived there at the time.",
+  },
+  {
+    id: "cinema",
+    title: "CinemaOps",
+    category: "ML & Data",
+    icon: Clapperboard,
+    summary: "Cinema operators can compare ticket demand forecasts across dates.",
+    skills: ["Python", "FastAPI", "pandas", "NumPy"],
+    github: "https://github.com/tharun-7733/Cinema_Ticket_Demand_Forecasting",
+    content: "The API supports individual predictions and batches. It derives calendar features from the chosen date and shows how inputs such as weekend timing contribute to a prediction.",
+  },
+  {
+    id: "blostem",
+    title: "Blostem",
+    category: "AI & NLP",
+    icon: Sprout,
+    summary: "A prototype pairs crop recommendations with a voice interface for fixed deposit questions.",
+    skills: ["JavaScript", "Flask", "Supabase"],
+    github: "https://github.com/tharun-7733/blostem-project-prototype",
+    content: "CropWise adds seasonal and water requirements to the predicted crop. A separate voice workflow lets users ask questions about fixed deposits through a Supabase Edge Function.",
+  },
+  {
+    id: "moveinsync",
+    title: "MoveInSync Review Analysis",
+    category: "ML & Data",
+    icon: ChartNoAxesCombined,
+    summary: "A case study explores reliability concerns in 1,000 public app reviews.",
+    skills: ["Python", "Jupyter", "Exploratory data analysis"],
+    github: "https://github.com/tharun-7733/MoveInSync",
+    content: "The notebook examines a sample of recent employee app reviews and identifies issues for follow-up. The case study documents the sample’s limitations and proposes ways to measure whether reliability improves.",
+  },
+  {
     id: "medical-failure",
-    category: "Machine Learning",
+    category: "ML & Data",
+    summary: "Estimate equipment failure risk from operating conditions and device history.",
     title: "Predicting Medical Equipment Failure",
     src: "/assets/projects-screenshots/medical-failure.png",
-    screenshots: [
-      "/assets/projects-screenshots/medical-failure.png",
-    ],
-    skills: {
-      frontend: [PROJECT_SKILLS.gradio],
-      backend: [
-        PROJECT_SKILLS.python,
-        PROJECT_SKILLS.scikit,
-        PROJECT_SKILLS.jupyter,
-      ],
-    },
-    github: "https://github.com/tharun-7733",
+    skills: ["Gradio", "Python", "Scikit-Learn", "Jupyter"],
+    github: "https://github.com/tharun-7733/scheduling-maintainence-visits",
     live: "https://huggingface.co/spaces/tharuntej7373/medical_euqipment_maintenance",
     get content() {
       return (
@@ -238,7 +188,6 @@ const projects: Project[] = [
           <TypographyP className="font-mono ">
             Designed a robust ML-powered web solution to monitor operational parameters like device age, usage trends, and environmental conditions. Using Logistic Regression, this tool successfully classifies failure risks ahead of time.
           </TypographyP>
-          <ProjectsLinks repo={this.github} />
           <TypographyH3 className="my-4 mt-8">The Model</TypographyH3>
           <ul className="list-disc ml-6">
             <li className="font-mono mb-2">
@@ -254,31 +203,19 @@ const projects: Project[] = [
   },
   {
     id: "news-summarizer",
-    category: "Generative AI",
+    category: "AI & NLP",
+    summary: "Condense long news articles into shorter summaries.",
     title: "News Article Summarizer",
     src: "/assets/projects-screenshots/news-summarizer.png",
-    screenshots: [
-      "/assets/projects-screenshots/news-summarizer.png",
-    ],
     github: "https://github.com/tharun-7733/News-Article-Summarizer",
     live: "https://tharun-7733.github.io/News-Article-Summarizer/",
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.streamlit,
-      ],
-      backend: [
-        PROJECT_SKILLS.python,
-        PROJECT_SKILLS.flask,
-        PROJECT_SKILLS.huggingface,
-      ],
-    },
+    skills: ["Streamlit", "Python", "Flask", "Hugging Face"],
     get content(): JSX.Element {
       return (
         <div>
           <TypographyP className="font-mono ">
             A seamless web-based system answering the problem of information overload. It converts long-form news articles from a URL input into concise, readable summaries utilizing Transformer architectures.
           </TypographyP>
-          <ProjectsLinks repo={this.github} />
           <p className="font-mono mb-2 mt-4">
             Processed complex raw text data through NLP pipelines encompassing sentence segmentation, normalization, and semantic filtering.
           </p>
@@ -292,27 +229,19 @@ const projects: Project[] = [
   },
   {
     id: "sentiment-analysis",
-    category: "Natural Language Processing",
+    category: "AI & NLP",
+    summary: "Classify the sentiment of social media posts.",
     title: "Social Media Sentiment Analysis",
     src: "/assets/projects-screenshots/sentiment-analysis.png",
-    screenshots: [
-      "/assets/projects-screenshots/sentiment-analysis.png",
-    ],
     github: "https://github.com/tharun-7733/Sentiment_Analysis-of-Social-media",
     live: "https://sentimentanalysis-of-social-app.streamlit.app/",
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.streamlit,
-      ],
-      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.scikit, PROJECT_SKILLS.nltk, PROJECT_SKILLS.jupyter],
-    },
+    skills: ["Streamlit", "Python", "Scikit-Learn", "NLTK", "Jupyter"],
     get content() {
       return (
         <div>
           <TypographyP className="font-mono ">
             Ever wondered what the Internet really thinks? This machine learning-driven application analyzes raw text (like tweets) and classifies sentiment as positive, negative, or neutral in real-time.
           </TypographyP>
-          <ProjectsLinks repo={this.github} />
           
           <TypographyH3 className="my-4 mt-8">NLP Preprocessing</TypographyH3>
           <p className="font-mono mb-2">
@@ -332,27 +261,12 @@ const projects: Project[] = [
   },
   {
     id: "kudosdev",
-    category: "Full-Stack Web & Community",
+    category: "Full Stack",
+    summary: "Developers showcase projects, publish articles and track engagement.",
     title: "KudosDev",
     src: "/assets/projects-screenshots/kudosdev.png",
-    screenshots: [
-      "/assets/projects-screenshots/kudosdev.png",
-    ],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [
-        PROJECT_SKILLS.fastapi,
-        PROJECT_SKILLS.python,
-        PROJECT_SKILLS.nodejs,
-        PROJECT_SKILLS.express,
-        PROJECT_SKILLS.firebase,
-        PROJECT_SKILLS.jwt,
-      ],
-    },
-    github: "https://github.com/the-pt-company/KudosDev",
+    skills: ["React", "Tailwind CSS", "FastAPI", "Python", "Node.js", "Express.js", "Firebase", "JWT"],
+    github: "https://github.com/tharun-7733/KudosDev",
     live: "https://kudos-dev-eight.vercel.app/",
     get content() {
       return (
@@ -367,7 +281,6 @@ const projects: Project[] = [
             </p>
           </div>
 
-          <ProjectsLinks repo={this.github} />
 
           <div className="mt-8">
             <TypographyH3 className="text-xl md:text-2xl text-blue-400 border-b border-zinc-800 pb-2 mb-4 font-semibold">
@@ -451,25 +364,12 @@ const projects: Project[] = [
   },
   {
     id: "crop-recommendation",
-    category: "Machine Learning",
+    category: "ML & Data",
+    summary: "Suggest crops based on soil nutrients and local weather.",
     title: "Crop Recommendation System",
     src: "/assets/projects-screenshots/crop_recommendation.png",
-    screenshots: [
-      "/assets/projects-screenshots/crop_recommendation.png",
-    ],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.typescript,
-        PROJECT_SKILLS.html,
-        PROJECT_SKILLS.css,
-      ],
-      backend: [
-        PROJECT_SKILLS.python,
-        PROJECT_SKILLS.scikit,
-      ],
-    },
-    github: "https://github.com/tharun-7733/Crop-Recommendation-System",
-    live: "https://github.com/tharun-7733/Crop-Recommendation-System",
+    skills: ["TypeScript", "HTML5", "CSS3", "Python", "Scikit-Learn"],
+    github: "https://github.com/tharun-7733/Crop_recommendation",
     get content() {
       return (
         <div className="space-y-6 text-zinc-300">
@@ -483,7 +383,6 @@ const projects: Project[] = [
             </p>
           </div>
 
-          <ProjectsLinks repo={this.github} />
 
           <div className="mt-8">
             <TypographyH3 className="text-xl md:text-2xl text-emerald-400 border-b border-zinc-800 pb-2 mb-4 font-semibold">
@@ -523,7 +422,7 @@ const projects: Project[] = [
               Screenshots
             </TypographyH3>
             <div className="mt-4 border border-zinc-800 rounded-xl overflow-hidden bg-black/40 p-4">
-              <SlideShow images={this.screenshots} />
+              <SlideShow images={[this.src!]} />
             </div>
           </div>
 
@@ -549,24 +448,12 @@ const projects: Project[] = [
   },
   {
     id: "iprep",
-    category: "Full-Stack Web & AI",
+    category: "Full Stack",
+    summary: "Practice mock interviews and review performance.",
     title: "I_Prep",
     src: "/assets/projects-screenshots/iprep.png",
-    screenshots: [
-      "/assets/projects-screenshots/iprep.png",
-    ],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [
-        PROJECT_SKILLS.nodejs,
-        PROJECT_SKILLS.express,
-      ],
-    },
+    skills: ["React", "Tailwind CSS", "Node.js", "Express.js"],
     github: "https://github.com/tharun-7733/I_Prep",
-    live: "https://github.com/tharun-7733/I_Prep",
     get content() {
       return (
         <div className="space-y-6 text-zinc-300">
@@ -580,7 +467,6 @@ const projects: Project[] = [
             </p>
           </div>
 
-          <ProjectsLinks repo={this.github} />
 
           <div className="mt-8">
             <TypographyH3 className="text-xl md:text-2xl text-indigo-400 border-b border-zinc-800 pb-2 mb-4 font-semibold">
@@ -620,7 +506,7 @@ const projects: Project[] = [
               Screenshots
             </TypographyH3>
             <div className="mt-4 border border-zinc-800 rounded-xl overflow-hidden bg-black/40 p-4">
-              <SlideShow images={this.screenshots} />
+              <SlideShow images={[this.src!]} />
             </div>
           </div>
 
